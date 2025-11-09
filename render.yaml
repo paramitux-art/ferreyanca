@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: laravel-app
+    env: php
+    plan: free
+    buildCommand: |
+      composer install --no-dev --optimize-autoloader
+      php artisan key:generate
+      php artisan migrate --force
+    startCommand: php artisan serve --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        value: https://paramiux.byethost24.com.onrender.com
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        value: sql301.byethost24.com
+      - key: DB_PORT
+        value: 3306
+      - key: DB_DATABASE
+        value: b24_40367783_ferreyanca
+      - key: DB_USERNAME
+        value: b24_40367783
+      - key: DB_PASSWORD
+        value: Alibey/65
+

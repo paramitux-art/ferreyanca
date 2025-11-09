@@ -1,0 +1,67 @@
+@extends('template')
+
+@section('title', 'Crear Stock')
+
+@push('css')
+    <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ asset('css/template.css') }}" rel="stylesheet">
+@endpush
+
+@section('content')
+    <div class="container-fluid px-4">
+        <h1 class="mt-4 text-center">Crear Stock</h1>
+        <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="{{ route('panel') }}">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('stock.index') }}">Stock</a></li>
+            <li class="breadcrumb-item active">Crear</li>
+        </ol>
+
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Formulario de Stock</h6>
+            </div>
+            <div class="card-body">
+                <form action="{{ route('stock.store') }}" method="POST">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="producto_id" class="form-label">Producto</label>
+                        <select name="producto_id" id="producto_id" class="form-select" required>
+                            <option value="">Seleccione un producto</option>
+                            @foreach ($productos as $producto)
+                                <option value="{{ $producto->id }}">{{ $producto->nombre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tienda_id" class="form-label">Tienda</label>
+                        <select name="tienda_id" id="tienda_id" class="form-select" required>
+                            <option value="">Seleccione una tienda</option>
+                            @foreach ($tiendas as $tienda)
+                                <option value="{{ $tienda->id }}">{{ $tienda->nombre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cantidad" class="form-label">Cantidad</label>
+                        <input type="number" name="cantidad" id="cantidad" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tipo" class="form-label">Tipo de Movimiento</label>
+                        <select name="tipo" id="tipo" class="form-select" required>
+                            <option value="entrada">Entrada</option>
+                            <option value="salida">Salida</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@push('js')
+    <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('vendor/jquery-easing/jquery.easing.min.js') }}"></script>
+    <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
+@endpush
